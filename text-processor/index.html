@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>多功能文本处理工具</title>
-    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
     <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/textProcessor.js"></script>
     <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -31,23 +31,23 @@
             <div class="tools-section">
                 <h2>处理工具</h2>
                 <div class="tool-buttons">
-                    <button id="btnCount" class="tool-btn" py-click="on_count_click()">
+                    <button id="btnCount" class="tool-btn">
                         <span class="btn-icon">📊</span>
                         统计字数/词数
                     </button>
-                    <button id="btnKeywords" class="tool-btn" py-click="on_keywords_click()">
+                    <button id="btnKeywords" class="tool-btn">
                         <span class="btn-icon">🔑</span>
                         提取关键词
                     </button>
-                    <button id="btnSentiment" class="tool-btn" py-click="on_sentiment_click()">
+                    <button id="btnSentiment" class="tool-btn">
                         <span class="btn-icon">😊</span>
                         情感分析
                     </button>
-                    <button id="btnTranslate" class="tool-btn" py-click="on_translate_click()">
+                    <button id="btnTranslate" class="tool-btn">
                         <span class="btn-icon">🌐</span>
                         英文翻译
                     </button>
-                    <button id="btnWordCloud" class="tool-btn" py-click="on_wordcloud_click()">
+                    <button id="btnWordCloud" class="tool-btn">
                         <span class="btn-icon">☁️</span>
                         生成词云图
                     </button>
@@ -68,88 +68,8 @@
         </div>
 
         <footer>
-            <p>基于 PyScript 构建 | 支持中文文本处理</p>
+            <p>基于 JavaScript 构建 | 支持中文文本处理</p>
         </footer>
     </div>
-
-    <py-config>
-        <packages>
-            <package>pyodide</package>
-        </packages>
-        <files>
-            <file src="python/text_processor.py" />
-        </files>
-    </py-config>
-
-    <py-script>
-        import json
-        from js import document
-        from text_processor import process_text
-
-        def on_count_click():
-            text_input = document.getElementById('textInput')
-            text = text_input.value.strip()
-            
-            if not text:
-                result_content = document.getElementById('resultContent')
-                result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-                return
-            
-            result = process_text('count', text)
-            js_result = json.dumps(result)
-            document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'count', 'result': js_result}}))
-
-        def on_keywords_click():
-            text_input = document.getElementById('textInput')
-            text = text_input.value.strip()
-            
-            if not text:
-                result_content = document.getElementById('resultContent')
-                result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-                return
-            
-            result = process_text('keywords', text)
-            js_result = json.dumps(result)
-            document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'keywords', 'result': js_result}}))
-
-        def on_sentiment_click():
-            text_input = document.getElementById('textInput')
-            text = text_input.value.strip()
-            
-            if not text:
-                result_content = document.getElementById('resultContent')
-                result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-                return
-            
-            result = process_text('sentiment', text)
-            js_result = json.dumps(result)
-            document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'sentiment', 'result': js_result}}))
-
-        def on_translate_click():
-            text_input = document.getElementById('textInput')
-            text = text_input.value.strip()
-            
-            if not text:
-                result_content = document.getElementById('resultContent')
-                result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-                return
-            
-            result = process_text('translate', text)
-            js_result = json.dumps(result)
-            document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'translate', 'result': js_result}}))
-
-        def on_wordcloud_click():
-            text_input = document.getElementById('textInput')
-            text = text_input.value.strip()
-            
-            if not text:
-                result_content = document.getElementById('resultContent')
-                result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-                return
-            
-            result = process_text('wordcloud', text)
-            js_result = json.dumps(result)
-            document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'wordcloud', 'result': js_result}}))
-    </py-script>
 </body>
 </html>

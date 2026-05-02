@@ -2,16 +2,20 @@ let currentResult = '';
 
 document.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileInput');
+    const btnCount = document.getElementById('btnCount');
+    const btnKeywords = document.getElementById('btnKeywords');
+    const btnSentiment = document.getElementById('btnSentiment');
+    const btnTranslate = document.getElementById('btnTranslate');
+    const btnWordCloud = document.getElementById('btnWordCloud');
     const btnCopy = document.getElementById('btnCopy');
 
     fileInput.addEventListener('change', handleFileUpload);
+    btnCount.addEventListener('click', () => processText('count'));
+    btnKeywords.addEventListener('click', () => processText('keywords'));
+    btnSentiment.addEventListener('click', () => processText('sentiment'));
+    btnTranslate.addEventListener('click', () => processText('translate'));
+    btnWordCloud.addEventListener('click', () => processText('wordcloud'));
     btnCopy.addEventListener('click', copyResult);
-    
-    document.addEventListener('pythonResult', (event) => {
-        const { action, result } = event.detail;
-        const data = JSON.parse(result);
-        displayResult(action, data);
-    });
 });
 
 function handleFileUpload(event) {
@@ -25,15 +29,26 @@ function handleFileUpload(event) {
     }
 }
 
-function hideLoading() {
-    const resultContent = document.getElementById('resultContent');
-    resultContent.innerHTML = '';
+function getText() {
+    return document.getElementById('textInput').value.trim();
+}
+
+function processText(action) {
+    const text = getText();
+    
+    if (!text) {
+        showResult('请先输入或上传文本');
+        return;
+    }
+    
+    const result = TextProcessor.processText(action, text);
+    displayResult(action, result);
 }
 
 function displayResult(action, data) {
-    hideLoading();
     const resultContent = document.getElementById('resultContent');
     const wordCloudContainer = document.getElementById('wordCloudContainer');
+    wordCloudContainer.style.display = 'none';
     
     switch(action) {
         case 'count':
@@ -85,13 +100,7 @@ function displayCountResult(data) {
             <span class="stat-value">${data.paragraph_count}</span>
         </div>
     `;
-    currentResult = `文本统计结果：
-总字符数 (含空格): ${data.total_chars}
-总字符数 (不含空格): ${data.chars_without_spaces}
-中文字符数: ${data.chinese_chars}
-单词数: ${data.word_count}
-行数: ${data.line_count}
-段落数: ${data.paragraph_count}`;
+    currentResult = `文本统计结果：\n总字符数 (含空格): ${data.total_chars}\n总字符数 (不含空格): ${data.chars_without_spaces}\n中文字符数: ${data.chinese_chars}\n单词数: ${data.word_count}\n行数: ${data.line_count}\n段落数: ${data.paragraph_count}`;
 }
 
 function displayKeywordsResult(data) {
@@ -104,8 +113,7 @@ function displayKeywordsResult(data) {
         <h3>🔑 关键词提取结果</h3>
         <ul>${keywordsHtml}</ul>
     `;
-    currentResult = `关键词提取结果：
-${data.keywords.map((kw, i) => `${i + 1}. ${kw.word} - 权重: ${kw.weight.toFixed(4)}`).join('\n')}`;
+    currentResult = `关键词提取结果：\n${data.keywords.map((kw, i) => `${i + 1}. ${kw.word} - 权重: ${kw.weight.toFixed(4)}`).join('\n')}`;
 }
 
 function displaySentimentResult(data) {
@@ -141,9 +149,7 @@ function displaySentimentResult(data) {
               '文本情感较为中性，没有明显的倾向。'}
         </div>
     `;
-    currentResult = `情感分析结果：
-情感倾向: ${sentimentText}
-情感分数: ${data.score.toFixed(4)}`;
+    currentResult = `情感分析结果：\n情感倾向: ${sentimentText}\n情感分数: ${data.score.toFixed(4)}`;
 }
 
 function displayTranslateResult(data) {
@@ -155,10 +161,7 @@ function displayTranslateResult(data) {
             <strong>译文：</strong><br>${data.translation}
         </div>
     `;
-    currentResult = `英文翻译结果：
-原文：${data.original}
-
-译文：${data.translation}`;
+    currentResult = `英文翻译结果：\n原文：${data.original}\n\n译文：${data.translation}`;
 }
 
 function displayWordCloud(data) {
@@ -178,11 +181,11 @@ function displayWordCloud(data) {
         
         const positions = [];
         data.words.forEach(item => {
-            const font_size = item.size;
-            ctx.font = `${font_size}px Arial`;
+            const fontSize = item.size;
+            ctx.font = `${fontSize}px Arial`;
             const metrics = ctx.measureText(item.word);
-            const word_width = metrics.width;
-            const word_height = font_size;
+            const wordWidth = metrics.width;
+            const wordHeight = fontSize;
             
             let placed = false;
             let attempts = 0;
@@ -193,7 +196,7 @@ function displayWordCloud(data) {
                 let overlaps = false;
                 for (let i = 0; i < positions.length; i++) {
                     const [px, py, pw, ph] = positions[i];
-                    if (x < px + pw && x + word_width > px && y < py + ph && y + word_height > py) {
+                    if (x < px + pw && x + wordWidth > px && y < py + ph && y + wordHeight > py) {
                         overlaps = true;
                         break;
                     }
@@ -202,7 +205,7 @@ function displayWordCloud(data) {
                 if (!overlaps) {
                     ctx.fillStyle = item.color;
                     ctx.fillText(item.word, x, y);
-                    positions.push([x, y - word_height * 0.8, word_width, word_height]);
+                    positions.push([x, y - wordHeight * 0.8, wordWidth, wordHeight]);
                     placed = true;
                 }
                 
@@ -218,7 +221,7 @@ function displayWordCloud(data) {
         resultContent.innerHTML += '<p>生成词云失败，请确保文本中有足够的内容。</p>';
     }
     
-    currentResult = `词云图已生成`;
+    currentResult = '词云图已生成';
 }
 
 function showResult(message) {
