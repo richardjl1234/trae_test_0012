@@ -2,22 +2,9 @@ let currentResult = '';
 
 document.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileInput');
-    const textInput = document.getElementById('textInput');
-    const btnCount = document.getElementById('btnCount');
-    const btnKeywords = document.getElementById('btnKeywords');
-    const btnSentiment = document.getElementById('btnSentiment');
-    const btnTranslate = document.getElementById('btnTranslate');
-    const btnWordCloud = document.getElementById('btnWordCloud');
     const btnCopy = document.getElementById('btnCopy');
 
     fileInput.addEventListener('change', handleFileUpload);
-    
-    btnCount.addEventListener('click', () => processText('count'));
-    btnKeywords.addEventListener('click', () => processText('keywords'));
-    btnSentiment.addEventListener('click', () => processText('sentiment'));
-    btnTranslate.addEventListener('click', () => processText('translate'));
-    btnWordCloud.addEventListener('click', () => processText('wordcloud'));
-    
     btnCopy.addEventListener('click', copyResult);
     
     document.addEventListener('pythonResult', (event) => {
@@ -38,33 +25,9 @@ function handleFileUpload(event) {
     }
 }
 
-function getText() {
-    return document.getElementById('textInput').value.trim();
-}
-
-function showLoading() {
-    const resultContent = document.getElementById('resultContent');
-    const wordCloudContainer = document.getElementById('wordCloudContainer');
-    
-    resultContent.innerHTML = '<div class="loading">处理中</div>';
-    wordCloudContainer.style.display = 'none';
-    document.getElementById('btnCopy').style.display = 'none';
-}
-
 function hideLoading() {
     const resultContent = document.getElementById('resultContent');
     resultContent.innerHTML = '';
-}
-
-function processText(action) {
-    const text = getText();
-    
-    if (!text) {
-        showResult('请先输入或上传文本');
-        return;
-    }
-    
-    showLoading();
 }
 
 function displayResult(action, data) {
@@ -279,7 +242,3 @@ async function copyResult() {
         alert('复制失败，请手动复制');
     }
 }
-
-window.processTextFromPython = function(action, result) {
-    displayResult(action, result);
-};

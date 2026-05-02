@@ -156,7 +156,7 @@ def generate_word_cloud(text):
     filtered_words = [word for word in words if len(word) >= 2 and word not in stop_words]
     
     if not filtered_words:
-        return {'image_base64': None}
+        return {'words': []}
     
     word_counts = Counter(filtered_words)
     max_count = max(word_counts.values())
@@ -183,92 +183,3 @@ def process_text(action, text):
         return generate_word_cloud(text)
     else:
         return {'error': '未知操作'}
-
-def on_count_click(event):
-    from js import document
-    text_input = document.getElementById('textInput')
-    text = text_input.value.strip()
-    
-    if not text:
-        result_content = document.getElementById('resultContent')
-        result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-        return
-    
-    result = process_text('count', text)
-    js_result = json.dumps(result)
-    document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'count', 'result': js_result}}))
-
-def on_keywords_click(event):
-    from js import document
-    text_input = document.getElementById('textInput')
-    text = text_input.value.strip()
-    
-    if not text:
-        result_content = document.getElementById('resultContent')
-        result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-        return
-    
-    result = process_text('keywords', text)
-    js_result = json.dumps(result)
-    document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'keywords', 'result': js_result}}))
-
-def on_sentiment_click(event):
-    from js import document
-    text_input = document.getElementById('textInput')
-    text = text_input.value.strip()
-    
-    if not text:
-        result_content = document.getElementById('resultContent')
-        result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-        return
-    
-    result = process_text('sentiment', text)
-    js_result = json.dumps(result)
-    document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'sentiment', 'result': js_result}}))
-
-def on_translate_click(event):
-    from js import document
-    text_input = document.getElementById('textInput')
-    text = text_input.value.strip()
-    
-    if not text:
-        result_content = document.getElementById('resultContent')
-        result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-        return
-    
-    result = process_text('translate', text)
-    js_result = json.dumps(result)
-    document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'translate', 'result': js_result}}))
-
-def on_wordcloud_click(event):
-    from js import document
-    text_input = document.getElementById('textInput')
-    text = text_input.value.strip()
-    
-    if not text:
-        result_content = document.getElementById('resultContent')
-        result_content.innerHTML = '<p style="color: #666;">请先输入或上传文本</p>'
-        return
-    
-    result = process_text('wordcloud', text)
-    js_result = json.dumps(result)
-    document.dispatchEvent(js.CustomEvent.new('pythonResult', {'detail': {'action': 'wordcloud', 'result': js_result}}))
-
-def setup_event_listeners():
-    from js import document
-    btn_count = document.getElementById('btnCount')
-    btn_count.addEventListener('click', on_count_click)
-    
-    btn_keywords = document.getElementById('btnKeywords')
-    btn_keywords.addEventListener('click', on_keywords_click)
-    
-    btn_sentiment = document.getElementById('btnSentiment')
-    btn_sentiment.addEventListener('click', on_sentiment_click)
-    
-    btn_translate = document.getElementById('btnTranslate')
-    btn_translate.addEventListener('click', on_translate_click)
-    
-    btn_wordcloud = document.getElementById('btnWordCloud')
-    btn_wordcloud.addEventListener('click', on_wordcloud_click)
-
-setup_event_listeners()
