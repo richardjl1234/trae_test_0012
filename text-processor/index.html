@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多功能文本处理工具</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/textProcessor.js"></script>
+    <script defer src="js/app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>多功能文本处理工具</h1>
+            <p>支持文本统计、关键词提取、情感分析、翻译和词云生成</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>文本输入</h2>
+                <div class="upload-area">
+                    <input type="file" id="fileInput" accept=".txt" class="file-input">
+                    <label for="fileInput" class="upload-label">
+                        <span class="upload-icon">📁</span>
+                        点击或拖拽上传TXT文件
+                    </label>
+                </div>
+                <textarea id="textInput" placeholder="在此输入或粘贴文本..."></textarea>
+            </div>
+
+            <div class="tools-section">
+                <h2>处理工具</h2>
+                <div class="tool-buttons">
+                    <button id="btnCount" class="tool-btn">
+                        <span class="btn-icon">📊</span>
+                        统计字数/词数
+                    </button>
+                    <button id="btnKeywords" class="tool-btn">
+                        <span class="btn-icon">🔑</span>
+                        提取关键词
+                    </button>
+                    <button id="btnSentiment" class="tool-btn">
+                        <span class="btn-icon">😊</span>
+                        情感分析
+                    </button>
+                    <button id="btnTranslate" class="tool-btn">
+                        <span class="btn-icon">🌐</span>
+                        英文翻译
+                    </button>
+                    <button id="btnWordCloud" class="tool-btn">
+                        <span class="btn-icon">☁️</span>
+                        生成词云图
+                    </button>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h2>处理结果</h2>
+                <div id="resultContainer" class="result-container">
+                    <div id="resultContent" class="result-content"></div>
+                    <div id="wordCloudContainer" class="wordcloud-container"></div>
+                </div>
+                <button id="btnCopy" class="copy-btn" style="display: none;">
+                    <span class="copy-icon">📋</span>
+                    复制结果
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>基于 JavaScript 构建 | 支持中文文本处理</p>
+        </footer>
+    </div>
+</body>
+</html>
